@@ -1,5 +1,6 @@
 locals {
   resource_group_name = "rg-${var.application_name}-${var.environment}"
+  key_vault_name      = "kv-${var.application_name}-${var.environment}-${var.unique_suffix}"
   common_tags = merge(var.tags, {
     application = var.application_name
     environment = var.environment
@@ -41,7 +42,7 @@ resource "azurerm_service_plan" "this" {
 }
 
 resource "azurerm_key_vault" "this" {
-  name                       = "kv-${var.application_name}-${var.environment}-${var.unique_suffix}"
+  name                       = local.key_vault_name
   location                   = azurerm_resource_group.this.location
   resource_group_name        = azurerm_resource_group.this.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id
@@ -50,6 +51,13 @@ resource "azurerm_key_vault" "this" {
   purge_protection_enabled   = true
   soft_delete_retention_days = 7
   tags                       = local.common_tags
+
+  lifecycle {
+    precondition {
+      condition     = length(local.key_vault_name) <= 24
+      error_message = "Key Vault name exceeds 24 characters; shorten application_name or unique_suffix."
+    }
+  }
 }
 
 data "azurerm_client_config" "current" {}

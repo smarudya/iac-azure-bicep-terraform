@@ -28,3 +28,17 @@ local.settings.json
 .vscode/
 .DS_Store
 Thumbs.db
+
+## Secrets / local state (never commit)
+*.pfx
+*.pem
+*.key
+secrets.json
+appsettings.*.local.json
+*.db
+*.db-shm
+*.db-wal
+TestResults/
+[Bb]in/
+[Oo]bj/
+.vs/

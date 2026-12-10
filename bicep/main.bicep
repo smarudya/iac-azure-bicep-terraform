@@ -13,7 +13,15 @@ param environment string
 @description('Azure region for all resources.')
 param location string
 
-@description('Resource tags applied to every supported resource.')
+@description('Owning team, mandatory cost-allocation tag (see docs/NAMING_AND_TAGGING.md).')
+@minLength(2)
+param owner string
+
+@description('Cost center, mandatory cost-allocation tag.')
+@minLength(2)
+param costCenter string
+
+@description('Additional resource tags applied to every supported resource.')
 param tags object = {}
 
 var resourceGroupName = 'rg-${applicationName}-${environment}'
@@ -21,6 +29,8 @@ var uniqueSuffix = take(uniqueString(subscription().id, resourceGroupName), 8)
 var commonTags = union(tags, {
   application: applicationName
   environment: environment
+  owner: owner
+  costCenter: costCenter
   managedBy: 'bicep'
 })
 
@@ -76,7 +86,8 @@ module keyVault 'modules/key-vault.bicep' = {
   name: 'key-vault'
   scope: resourceGroup(resourceGroupName)
   params: {
-    name: 'kv-${applicationName}-${environment}-${uniqueSuffix}'
+    // Key Vault names are limited to 24 chars; trim the suffix rather than fail (e.g. prod + 8-char app name).
+    name: take('kv-${applicationName}-${environment}-${uniqueSuffix}', 24)
     location: location
     tags: commonTags
   }
