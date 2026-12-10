@@ -11,10 +11,15 @@
     "location": {
       "value": "eastus"
     },
+    "owner": {
+      "value": "replace-with-team-name"
+    },
+    "costCenter": {
+      "value": "replace-with-cost-center"
+    },
     "tags": {
       "value": {
-        "owner": "replace-with-team-name",
-        "costCenter": "replace-with-cost-center"
+        "dataClassification": "internal"
       }
     }
   }

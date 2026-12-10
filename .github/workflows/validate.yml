@@ -25,6 +25,8 @@ jobs:
       - run: terraform fmt -check -recursive
       - run: terraform init -backend=false
       - run: terraform validate
+      - name: Convention tests (mock provider, no Azure credentials)
+        run: terraform test
 
   bicep:
     name: Bicep
@@ -36,3 +38,5 @@ jobs:
         run: bicep --version
       - name: Build Bicep
         run: bicep build ./bicep/main.bicep
+      - name: Lint Bicep
+        run: bicep lint ./bicep/main.bicep

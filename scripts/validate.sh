@@ -10,3 +10,4 @@ echo "Formatting and validating Terraform..."
 terraform -chdir="$ROOT/terraform" fmt -check -recursive
 terraform -chdir="$ROOT/terraform" init -backend=false
 terraform -chdir="$ROOT/terraform" validate
+terraform -chdir="$ROOT/terraform" test

@@ -31,7 +31,11 @@ variable "unique_suffix" {
 }
 
 variable "tags" {
-  description = "Additional tags merged with standard workload tags."
+  description = "Workload tags merged with standard tags. Must include non-empty owner and costCenter (see docs/NAMING_AND_TAGGING.md)."
   type        = map(string)
-  default     = {}
+
+  validation {
+    condition     = alltrue([for k in ["owner", "costCenter"] : length(trimspace(lookup(var.tags, k, ""))) > 0])
+    error_message = "tags must include non-empty 'owner' and 'costCenter' for cost allocation."
+  }
 }
